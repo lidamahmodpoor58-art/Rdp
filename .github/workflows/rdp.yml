@@ -1,0 +1,24 @@
+name: Windows RDP
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: ۹۰۰۰۰۰۰۰۰۰۰
+
+    steps:
+      - name: Windows Information
+        shell: pwsh
+        run: |
+          Get-ComputerInfo |
+            Select-Object WindowsProductName, WindowsVersion
+
+      - name: Keep Session Alive
+        shell: pwsh
+        run: |
+          Write-Host "Windows session started"
+          Start-Sleep -Seconds 21000
