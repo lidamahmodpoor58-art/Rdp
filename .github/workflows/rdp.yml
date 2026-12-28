@@ -8,7 +8,7 @@ on:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: ۹۰۰۰۰۰۰۰۰۰۰
+    timeout-minutes: ۹۰۰۰
 
     steps:
       - name: Windows Information
